@@ -11,7 +11,7 @@ import argparse, json, sys, time
 from pathlib import Path
 import numpy as np, torch
 sys.path.insert(0, str(Path(__file__).parent))
-import e_minus_1_temporal_spectrum as E
+import temporal_spectrum as E
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--checkpoint", required=True); ap.add_argument("--clips", type=Path, required=True)

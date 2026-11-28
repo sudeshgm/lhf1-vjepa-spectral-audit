@@ -1,4 +1,4 @@
-# WORKING RESEARCH NOTE — LHF-1
+# Working research note: LHF-1
 
 ## Where does a video MIM encoder keep time?
 
@@ -17,7 +17,7 @@ Hjelkrem-Tan et al. (CVPR 2026) establish, for images:
 
 - MIM objectives bias representations toward **positional, non-semantic** structure.
 - This structure concentrates in the **strong principal components** of the patch-embedding
-  covariance — "strong principal components exhibit high levels of non-semantic noise".
+  covariance: "strong principal components exhibit high levels of non-semantic noise".
 - It is **pervasive in MIM models and nearly absent in other SSL models** (contrast: MAE, iBOT,
   CAPI, I-JEPA vs DINO, DINOv2, DINOv3, DeiT3).
 - It is removable post-hoc: a Semantic-Invariance score identifies the offending components, a
@@ -39,8 +39,8 @@ Three claims:
   removes. Suppressing them improves appearance-driven tasks (action recognition by scene, clip
   retrieval) and degrades order-driven tasks (temporal ordering, temporal grounding, dense
   propagation).
-- **C3.** A *split* projection — suppress spatial-position components, preserve temporal-position
-  components — dominates both the unmodified representation and naive SOAP on the joint
+- **C3.** A *split* projection (suppress spatial-position components, preserve temporal-position
+  components) dominates both the unmodified representation and naive SOAP on the joint
   frontier.
 
 C2 is the lead result and the tension the paper is built on. C3 is the method, and it is three
@@ -48,21 +48,21 @@ lines of linear algebra.
 
 ## 2. Objects of study
 
-**Encoders (frozen, public):** V-JEPA, V-JEPA 2, VideoMAE, VideoMAEv2, and — as the
-non-MIM control that Hjelkrem-Tan's own result predicts should be clean — a video DINO-style or
+**Encoders (frozen, public):** V-JEPA, V-JEPA 2, VideoMAE, VideoMAEv2, and, as the
+non-MIM control that Hjelkrem-Tan's own result predicts should be clean, a video DINO-style or
 contrastive encoder (InternVideo2 / ViCLIP). Include an image DINOv2 with per-frame pooling as
 the second control.
 
 The non-MIM control is not optional. Hjelkrem-Tan's finding is specifically that the pathology
 is *MIM-specific*. If your video contrastive model shows it too, the story changes from "MIM
 buries position" to "video encoders bury position", which is a different and arguably better
-paper — but you must know which one you are writing.
+paper, but you must know which one you are writing.
 
 **Layers:** three depths (early / mid / final). Pilot on one backbone before fixing the set; the
 `vjepa_temporal` risk register is right that five backbones × five layers × dense dumps does not
 fit on a T4.
 
-**Clips:** driving clips you already have (with maneuver tags), plus a public control set —
+**Clips:** driving clips you already have (with maneuver tags), plus a public control set:
 Kinetics-400 subset (appearance-dominant), Something-Something v2 (order-dominant, since its
 classes are explicitly direction- and order-sensitive).
 
@@ -85,7 +85,7 @@ temporal version needs three interventions, not one:
 
 For each principal component `i`, define three scores: `SI_temporal(i)`, `SI_spatial(i)`,
 `SI_semantic(i)`. Every component gets a coordinate in that 3-space. **The lead figure of the
-paper is the spectrum coloured by that coordinate** — variance rank on the x-axis, and where
+paper is the spectrum coloured by that coordinate**: variance rank on the x-axis, and where
 each component sits on the noise/appearance/order simplex.
 
 ### 3.2 The split projection (C3)
@@ -100,14 +100,14 @@ identity on every downstream task.
 | # | Hypothesis | Falsified if |
 |---|---|---|
 | H1 | Video MIM encoders concentrate positional non-semantic structure in high-variance components. | The top-20 components' mean SI score is no higher than the tail's. |
-| H2 | The pathology is MIM-specific, as in images. | The video contrastive control shows an equal or larger effect. (Not fatal — it changes the title.) |
+| H2 | The pathology is MIM-specific, as in images. | The video contrastive control shows an equal or larger effect. (Not fatal; it changes the title.) |
 | H3 | Temporal-order information overlaps the components naive SOAP removes. | < 10 % of removed components have high `SI_temporal`. **This is the Experiment −1 kill criterion.** |
 | H4 | Naive SOAP helps appearance tasks and hurts order tasks. | Something-Something v2 linear-probe accuracy does not drop by ≥ 2 points under naive SOAP. |
 | H5 | The split projection dominates both baselines. | Split projection is not Pareto-superior to identity and naive SOAP on the (appearance, order) plane. |
 
 ## 5. Experiments, kill-first
 
-### 5.1 Experiment −1 — two days
+### 5.1 Experiment −1 (two days)
 
 One V-JEPA checkpoint already loaded, ~200 driving clips, PCA over patch tokens, compute
 `SI_temporal` for the top 50 components.
@@ -115,7 +115,7 @@ One V-JEPA checkpoint already loaded, ~200 driving clips, PCA over patch tokens,
 **Stop rule.** If temporal information lives in the low-variance tail (H3 falsified), naive SOAP
 is harmless for temporal tasks, there is no trade-off, and the paper has no tension. Stop.
 
-### 5.2 Experiment 0 — controls, one week
+### 5.2 Experiment 0: controls, one week
 
 1. **Non-MIM control** (InternVideo2 / ViCLIP). Decides H2 and therefore the title.
 2. **Image-DINOv2 per-frame control.** If the video spectrum looks identical to per-frame image
@@ -128,12 +128,12 @@ is harmless for temporal tasks, there is no trade-off, and the paper has no tens
    tags are automatic with unmeasured precision. Hand-verify 100 before any number derived from
    them enters the paper, and report the precision.
 
-### 5.3 Experiment 1 — the spectrum figure
+### 5.3 Experiment 1: the spectrum figure
 
 Full three-intervention SI scan, 4–5 encoders × 3 layers × 3 clip families. Produce the coloured
 spectrum plot. This is the paper's identity.
 
-### 5.4 Experiment 2 — the trade-off curve (C2, the lead result)
+### 5.4 Experiment 2: the trade-off curve (C2, the lead result)
 
 Sweep the number of suppressed components from 0 to ~64 and plot two curves on one axis:
 
@@ -142,10 +142,10 @@ Sweep the number of suppressed components from 0 to ~64 and plot two curves on o
   clip B follows clip A), DAVIS label propagation.
 
 The expected figure is a scissors: one curve rises, the other falls. If both rise, SOAP is free
-in video too and the paper becomes a much less interesting "SOAP also works for video" note —
+in video too and the paper becomes a much less interesting "SOAP also works for video" note,
 decide by end of week 2.
 
-### 5.5 Experiment 3 — the split projection (C3)
+### 5.5 Experiment 3: the split projection (C3)
 
 Build `P_spatial_removed`, evaluate on the same axes, show Pareto dominance. Report the
 threshold sensitivity honestly; Hjelkrem-Tan's own Fermi-window parameters μ, τ require tuning
@@ -161,13 +161,13 @@ and they say so.
   the cheapest way for the paper to die and should be run in week 1.
 
 The top-k control is the real risk. In `../p1_scenario_embedding/` and in the `vjepa_temporal`
-note the same trivial baseline — "common-component removal" — is flagged as a project-killer.
+note the same trivial baseline, "common-component removal", is flagged as a project-killer.
 It is the same baseline. Run it early.
 
 ## 6. Metrics and statistics
 
 - Linear probe accuracy (frozen features, single linear layer, fixed schedule across all
-  conditions — no per-condition tuning).
+  conditions, with no per-condition tuning).
 - Temporal-ordering probe AUC.
 - kNN retrieval Recall@1 on driving clips with maneuver tags.
 - DAVIS J&F for dense propagation.
@@ -190,8 +190,8 @@ It is the same baseline. Run it early.
 
 1. **Top-k variance removal matches SI-guided removal.** → The SI machinery adds nothing.
    Publish the one-liner, abandon the method.
-2. **H3 falsified at Exp −1** — time lives in the tail. → No trade-off, no paper. Stop in 2 days.
-3. **Both curves rise.** → "SOAP transfers to video" — a modest note, not a CVPR paper.
+2. **H3 falsified at Exp −1:** time lives in the tail. → No trade-off, no paper. Stop in 2 days.
+3. **Both curves rise.** → "SOAP transfers to video", a modest note, not a CVPR paper.
 4. **The non-MIM control shows the same pathology.** → Not fatal, but the framing shifts from
    "MIM buries position" to "video encoders bury position". Rewrite the intro, keep the results.
 5. **Driving-clip maneuver tags are too noisy to support the retrieval axis.** → Drop to public
@@ -204,8 +204,8 @@ It is the same baseline. Run it early.
 | 0 (2 days) | Exp −1: SI_temporal over top-50 PCs, one V-JEPA checkpoint, 200 clips. | Time lives in the tail → stop. |
 | 1 | Exp 0: non-MIM control, image-DINOv2 control, reproduce Hjelkrem-Tan on images, tag verification, **top-k trivial baseline**. | Trivial baseline wins → publish one-liner and stop. |
 | 2 | Exp 1 spectrum figure across encoders and layers. Exp 2 trade-off curves begin. | Both curves rise → downgrade scope. |
-| 3 | Exp 2 complete; Exp 3 split projection; random rank-k controls. | — |
-| 4 | Threshold sensitivity, effective-rank analysis, writing. | — |
+| 3 | Exp 2 complete; Exp 3 split projection; random rank-k controls. | |
+| 4 | Threshold sensitivity, effective-rank analysis, writing. | |
 
 ## 10. Title directions
 

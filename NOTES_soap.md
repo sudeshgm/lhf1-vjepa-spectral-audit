@@ -36,7 +36,7 @@ If mu=None, mu = #(scores > threshold=0.75). Then un-sort to original order.
 Applied as `x @ P^T`. Hard variant (`manual_truncation`): P = I - V_S V_S^T for chosen components S.
 Note P is applied to raw (uncentred) tokens.
 
-## Video version in this repo (scripts/e_minus_1_temporal_spectrum.py)
+## Video version in this repo (scripts/temporal_spectrum.py)
 - Tokens: V-JEPA 2 grid T'xH'xW' = 8x16x16 (tubelet 2, patch 16) for 16x256x256 clips; PCA over all clean tokens.
 - `SI_semantic`: exact SOAP formula on aggregated binary responses p[t,h,w,k], real=clean clips,
   synth=uniform-noise clips (SOAP's synthesizer is image-only; swap-in possible). Scaled with (mu=1.5, tau=0.2).
