@@ -9,7 +9,7 @@ Setup: V-JEPA2 ViT-L (`vjepa2-vitl-fpc64-256`), final layer, 200 Kinetics-400 st
 ## Kill rule (from PLAN.md, H3)
 "< 10 % of removed components have high/order-carrying SI_temporal" → stop (Exp −1 kill criterion). The plan's first pass used a fixed 0.7 threshold; Block 2 replaced it with a null-calibrated threshold (5th percentile of the random-direction null).
 
-## Numbers (from `results/e_minus_1/vjepa2_vitl_final_cpu/summary.json` and `results/block2/summary.json`)
+## Numbers (from `results/temporal_spectrum/vjepa2_vitl_final_cpu/summary.json` and `results/null_calibration/summary.json`)
 | Quantity | Value |
 |---|---|
 | Mean SI_temporal, top-50 PCs | 0.640 (min 0.583, max 0.821) |

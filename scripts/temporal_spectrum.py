@@ -292,7 +292,7 @@ def parse(argv=None):
     ap.add_argument("--tau", type=float, default=0.2)
     ap.add_argument("--threads", type=int, default=8)
     ap.add_argument("--verbose", action="store_true")
-    ap.add_argument("--out", type=Path, default=Path("results/e_minus_1"))
+    ap.add_argument("--out", type=Path, default=Path("results/temporal_spectrum"))
     return ap.parse_args(argv)
 
 

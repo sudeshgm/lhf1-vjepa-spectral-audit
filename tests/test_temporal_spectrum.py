@@ -2,7 +2,7 @@ import sys, json
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import e_minus_1_temporal_spectrum as E
+import temporal_spectrum as E
 
 
 def _clip(seed=0, T=16, S=64):
